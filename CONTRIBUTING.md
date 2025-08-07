@@ -78,27 +78,6 @@ kalbio_dashboard_project/       # Root project folder
 
 ---
 
-```
-## Struktur Folder Tambahan ke Depannya 'opsional'
-```bash
-│
-├── integration/                     # Folder untuk mock/simulasi API eksternal
-│   └── oracle_mock_api/             # Simulasi FastAPI untuk Oracle
-│       ├── main.py                  # FastAPI server (endpoint API Oracle)
-│       ├── schemas.py               # Struktur request/response
-│       └── database.py              # (opsional) jika mau simpan hasil dummy
-│
-├── frontend/                        # Optional: frontend terpisah (React/Vue/etc)
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── utils/
-│   └── dist/
-│
-├── media/                           # CSV yang diupload (via FileField)
-```
----
-
 ## Tips
 - Jangan commit file data besar (gunakan .gitignore)
 - Update requirements.txt jika menambah library Python baru.
