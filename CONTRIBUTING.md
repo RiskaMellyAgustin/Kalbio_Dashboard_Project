@@ -66,42 +66,16 @@ Semua pekerjaan akan digabung ke branch main melalui `Pull Request` (PR):
 
 ## Struktur Folder 'main'
 ```bash
-kalbio_dashboard_project/
-├── backend/                          # Semua logika backend (Django)
-│   ├── kalbio_dashboard/            # Main Django project folder
-│   │   ├── settings.py              # Setting project: DB, apps, static, dll
-│   │   ├── urls.py                  # Routing utama
-│   │   └── wsgi.py / asgi.py        # Web server interface
-│   │
-│   ├── yieldapp/                    # App utama: logika yield dashboard
-│   │   ├── models.py                # Struktur tabel (ORM)
-│   │   ├── views.py                 # Fungsi view untuk dashboard, upload, dll
-│   │   ├── urls.py                  # Routing app yield
-│   │   ├── forms.py                 # Form upload CSV
-│   │   ├── admin.py                 # Admin panel
-│   │   ├── services/                # ⬇ Semua logika bisnis di sini
-│   │   │   ├── calculator.py        # Rumus yield, loss, dll
-│   │   │   ├── cleaning.py          # Script cleaning data CSV
-│   │   │   ├── parser.py            # (opsional) parsing struktur file
-│   │   │   └── oracle_api_client.py # ⬅ Kirim data ke API Oracle (mock/test)
-│   │   ├── templates/
-│   │   │   └── yieldapp/
-│   │   │       ├── login.html             # Login page
-│   │   │       ├── upload.html            # Upload CSV
-│   │   │       ├── dashboard_operator.html    # ⬅ Halaman dashboard operator
-│   │   │       ├── dashboard_mstd.html        # ⬅ Halaman dashboard MSTD
-│   │   │       ├── dashboard_qc.html          # ⬅ Halaman dashboard QC (opsional)
-│   │   │       └── detail_batch.html          # Detail info batch & grafik
-│   │   └── static/
-│   │       └── yieldapp/
-│   │           ├── css/
-│   │           ├── js/
-│   │           └── img/
-│   │
-│   └── manage.py
-├── .gitignore
-├── requirements.txt                 # Library Python & Django
-└── README.md                        # Dokumentasi project
+kalbio_dashboard_project/       # Root project folder
+├── backend/                    # Contains Django apps and project setup
+│   ├── kalbio_dashboard/       # Main Django project (settings, URLs, WSGI)
+│   ├── etl/                    # ETL scripts for data staging and preprocessing
+│   ├── yieldapp/               # Main Django app: views, models, forms, templates, static, utils, etc.
+├── manage.py                   # Django management script
+├── .gitignore                  # Specifies files and directories excluded from version control
+├── requirements.txt            # Dependencies for the project
+└── README.md                   # Project documentation
+
 ---
 
 ```
